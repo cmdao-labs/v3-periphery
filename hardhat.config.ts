@@ -1,7 +1,7 @@
 import 'hardhat-typechain'
 import '@nomiclabs/hardhat-ethers'
 import '@nomiclabs/hardhat-waffle'
-import '@nomiclabs/hardhat-etherscan'
+import '@nomicfoundation/hardhat-verify'
 import 'hardhat-watcher'
 
 const LOW_OPTIMIZER_COMPILER_SETTINGS = {
@@ -45,33 +45,52 @@ const DEFAULT_COMPILER_SETTINGS = {
 
 export default {
   networks: {
-    hardhat: {
-      allowUnlimitedContractSize: false,
-    },
-    mainnet: {
-      url: `https://mainnet.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    ropsten: {
-      url: `https://ropsten.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    rinkeby: {
-      url: `https://rinkeby.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    goerli: {
-      url: `https://goerli.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    kovan: {
-      url: `https://kovan.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    arbitrum: {
-      url: `http://localhost:8547`,
-      gas: 8000000,
-    },
+    'jbc': { url: 'https://rpc-l1.jibchain.net' },
+    'kub': { url: 'https://rpc.bitkubchain.io' },
+    'tkub': { url: 'https://rpc-testnet.bitkubchain.io' },
+    'tmonad': { url: 'https://testnet-rpc.monad.xyz' },
   },
   etherscan: {
-    // Your API key for Etherscan
-    // Obtain one at https://etherscan.io/
-    apiKey: process.env.ETHERSCAN_API_KEY,
+    apiKey: {
+      'jbc': 'empty',
+      'kub': 'empty',
+      'tkub': 'empty',
+      'tmonad': 'empty'
+    },
+    customChains: [
+      {
+        network: "jbc",
+        chainId: 8899,
+        urls: {
+          apiURL: "https://exp.jibchain.net/api",
+          browserURL: "https://exp.jibchain.net"
+        }
+      },
+      {
+        network: "kub",
+        chainId: 96,
+        urls: {
+          apiURL: "https://www.kubscan.com/api",
+          browserURL: "https://www.kubscan.com"
+        }
+      },
+      {
+        network: "tkub",
+        chainId: 25925,
+        urls: {
+          apiURL: "https://testnet.kubscan.com/api",
+          browserURL: "https://www.kubscan.com"
+        }
+      },
+      {
+        network: "tmonad",
+        chainId: 10143,
+        urls: {
+          apiURL: "https://api.socialscan.io/monad-testnet/v1/explorer/command_api/contract",
+          browserURL: "https://testnet.monadexplorer.com"
+        }
+      }
+    ]
   },
   solidity: {
     compilers: [DEFAULT_COMPILER_SETTINGS],
